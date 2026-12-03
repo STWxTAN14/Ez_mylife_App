@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ชีวิตของฉัน">
+<meta name="apple-mobile-web-app-title" content="My-Life">
 <meta name="theme-color" content="#f4f5fb">
 <title>ชีวิตของฉัน</title>
 <style>
@@ -21,7 +21,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,"Sukhumvit Set","Noto Sans Thai",sans-serif;-webkit-font-smoothing:antialiased}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));position:relative;overflow-x:hidden}
-body{background:linear-gradient(color-mix(in srgb,var(--bg) 84%,transparent),color-mix(in srgb,var(--bg) 93%,transparent)),url("bg.jpg") center/cover no-repeat var(--bg)}
+body{background:linear-gradient(color-mix(in srgb,var(--bg) 50%,transparent),color-mix(in srgb,var(--bg) 68%,transparent)),url("bg.jpg") center/cover no-repeat var(--bg)}
 body::before,body::after{content:"";position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
 body::before{background:#7c8cff;top:-120px;left:-120px}
 body::after{background:#c084fc;bottom:-140px;right:-120px;animation-delay:-9s}
@@ -34,7 +34,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 label{display:block;font-size:13px;color:var(--muted);margin:12px 2px 6px;font-weight:500}
 
 /* header */
-.top{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between}
+.top{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 12px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between}
 .top h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
 .top .sub{font-size:13px;color:var(--muted);margin-top:2px}
 .pill{background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
@@ -108,6 +108,15 @@ main{padding:4px 14px 20px}
 .hero .bar{height:8px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin-top:14px}
 .hero .bar div{height:100%;background:#fff;width:0;border-radius:8px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .hero.neg{background:linear-gradient(135deg,#f472b6,var(--danger))}
+
+/* savings */
+.tube{width:96px;height:230px;flex:0 0 auto;border-radius:48px;border:3px solid var(--line);background:var(--bg);position:relative;overflow:hidden;box-shadow:inset 0 2px 10px rgba(0,0,0,.06)}
+.liquid{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7dd3fc,var(--accent) 60%,var(--accent2));transition:height 1.3s cubic-bezier(.2,.8,.2,1)}
+.liquid::before{content:"";position:absolute;top:-12px;left:-50%;width:200%;height:24px;background:radial-gradient(ellipse at center,rgba(255,255,255,.55),transparent 65%);animation:wave 2.6s linear infinite}
+@keyframes wave{to{transform:translateX(50%)}}
+.tube .pct{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:20px;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.s-val{font-size:20px;font-weight:800;margin-top:2px}
+.log .item .t{font-size:14px}
 
 /* tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100% - 32px));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;padding:6px;z-index:30;border:1px solid var(--line)}
@@ -203,6 +212,11 @@ main{padding:4px 14px 20px}
       <div id="expList"></div>
     </div>
   </section>
+
+  <!-- เงินเก็บ -->
+  <section class="page" id="pg-sav">
+    <div id="savContent"></div>
+  </section>
 </main>
 
 <button class="fab" id="fab" aria-label="เพิ่ม">+</button>
@@ -210,6 +224,7 @@ main{padding:4px 14px 20px}
 <nav class="tabbar">
   <button class="on" data-tab="cal"><span class="ico">📅</span>ปฏิทิน</button>
   <button data-tab="fin"><span class="ico">💰</span>การเงิน</button>
+  <button data-tab="sav"><span class="ico">🐷</span>เงินเก็บ</button>
 </nav>
 
 <div class="overlay" id="ov"></div>
@@ -355,10 +370,13 @@ function setTab(t){
   document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   document.getElementById("pg-cal").classList.toggle("on",t==="cal");
   document.getElementById("pg-fin").classList.toggle("on",t==="fin");
-  document.getElementById("title").textContent = t==="cal"?"ปฏิทิน":"การเงิน";
-  document.getElementById("subtitle").textContent = t==="cal"?"มองทั้งเดือนในหน้าเดียว":"ควบคุมงบให้อยู่หมัด";
+  document.getElementById("pg-sav").classList.toggle("on",t==="sav");
+  const T = {cal:["ปฏิทิน","มองทั้งเดือนในหน้าเดียว"], fin:["การเงิน","ควบคุมงบให้อยู่หมัด"], sav:["เงินเก็บ","สะสมไปทีละนิดให้ถึงเป้า"]}[t];
+  document.getElementById("title").textContent = T[0];
+  document.getElementById("subtitle").textContent = T[1];
   document.getElementById("fab").classList.toggle("hide",t!=="cal");
   if(t==="fin") renderFin();
+  if(t==="sav") renderSavings();
   haptic();
 }
 document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -623,6 +641,80 @@ document.getElementById("saveJars").onclick=()=>{
   document.querySelectorAll("[data-jar]").forEach(i=>{ db.jars[i.dataset.jar].pct=parseFloat(i.value)||0; });
   save(); closeSheets(); renderFin(); toast("บันทึกงบแล้ว");
 };
+
+/* ---------- savings ---------- */
+function savTotal(){ return db.savings.log.reduce((s,x)=>s+x.amount,0); }
+function renderSavings(){
+  if(!db.savings){ db.savings={goal:0,log:[]}; save(); }
+  const S=db.savings;
+  const total=savTotal();
+  const key=monthKey(new Date());
+  const monthDep=S.log.filter(x=>x.date.startsWith(key)).reduce((s,x)=>s+x.amount,0);
+  const pct = S.goal>0 ? Math.max(0,Math.min(100,total/S.goal*100)) : 0;
+  const remain = Math.max(0,S.goal-total);
+  document.getElementById("savContent").innerHTML = `
+    <div class="hero">
+      <div class="muted">เงินเก็บทั้งหมด</div>
+      <div class="big" data-count="${Math.round(total)}">${money(0)}</div>
+      <div class="muted">${S.goal>0 ? `เป้าหมาย ${money(S.goal)} · เหลืออีก ${money(remain)}` : "ยังไม่ได้ตั้งเป้าหมาย"}</div>
+    </div>
+    <div class="card" style="display:flex;gap:18px;align-items:center">
+      <div class="tube"><div class="liquid" data-h="${pct}"></div><div class="pct">${Math.round(pct)}%</div></div>
+      <div style="flex:1;min-width:0">
+        <div class="muted">ฝากเดือนนี้</div>
+        <div class="s-val">${money(monthDep)}</div>
+        <div class="muted" style="margin-top:14px">จำนวนรายการ</div>
+        <div class="s-val">${S.log.length} ครั้ง</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>เป้าหมายเงินเก็บ</h2>
+      <div class="row">
+        <input type="number" id="savGoal" inputmode="decimal" placeholder="เช่น 100000" value="${S.goal||""}">
+        <button class="btn" id="saveGoal" style="margin:0;width:auto;padding:0 18px">ตั้ง</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>ฝากหรือถอน</h2>
+      <label>จำนวนเงิน (บาท)</label>
+      <input type="number" id="savAmt" inputmode="decimal" placeholder="0" style="font-size:24px;font-weight:800;text-align:center">
+      <label>หมายเหตุ</label>
+      <input id="savNote" placeholder="เช่น เงินโบนัส">
+      <div class="row">
+        <button class="btn" id="savDep" style="margin:0">+ ฝาก</button>
+        <button class="btn ghost" id="savWd" style="margin:0">− ถอน</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>ประวัติการฝาก</h2>
+      ${S.log.length ? S.log.slice().reverse().slice(0,40).map(x=>{const d=parse(x.date);return `<div class="item"><div class="stripe" style="background:${x.amount>0?"var(--ok)":"var(--danger)"}"></div><div class="body"><div class="t">${x.amount>0?"+":"−"}${money(Math.abs(x.amount))}</div><div class="s">${d.getDate()} ${TH_SHORT[d.getMonth()]}${x.note?" · "+esc(x.note):""}</div></div><div class="acts"><button class="act red" data-dels="${x.id}">ลบ</button></div></div>`}).join("") : '<div class="empty">ยังไม่มีประวัติการฝาก</div>'}
+    </div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll(".liquid[data-h]").forEach(l=>l.style.height=l.dataset.h+"%");
+  }));
+  countAll();
+
+  document.getElementById("saveGoal").onclick=()=>{
+    const g=parseFloat(document.getElementById("savGoal").value);
+    if(!g||g<=0){ toast("กรอกเป้าหมายก่อนนะ"); return; }
+    db.savings.goal=g; save(); renderSavings(); toast("ตั้งเป้าหมายแล้ว 🎯");
+  };
+  document.getElementById("savDep").onclick=()=>moveSav(1);
+  document.getElementById("savWd").onclick=()=>moveSav(-1);
+  document.querySelectorAll("[data-dels]").forEach(b=>b.onclick=()=>{
+    db.savings.log=db.savings.log.filter(x=>x.id!==b.dataset.dels); save(); renderSavings(); toast("ลบรายการแล้ว");
+  });
+}
+function moveSav(sign){
+  const amount=parseFloat(document.getElementById("savAmt").value);
+  if(!amount||amount<=0){ toast("กรอกจำนวนเงินก่อนนะ"); return; }
+  if(sign<0 && amount>savTotal()){ toast("ยอดเงินเก็บไม่พอถอน"); return; }
+  const note=document.getElementById("savNote").value.trim();
+  db.savings.log.push({id:uid(),date:today(),amount:sign*amount,note});
+  save(); renderSavings(); haptic();
+  if(sign>0 && db.savings.goal>0 && savTotal()>=db.savings.goal){ confetti(); toast("ถึงเป้าหมายแล้ว! 🎉"); }
+  else toast(sign>0 ? "ฝากเงินแล้ว 🐷" : "ถอนเงินแล้ว");
+}
 
 /* ---------- init ---------- */
 setTab("cal");
