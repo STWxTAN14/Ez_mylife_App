@@ -519,6 +519,24 @@ const INTL_HOLIDAYS = [
   ["05-01","International Labour Day"],["10-31","Halloween"],["12-24","Christmas Eve"],
   ["12-25","Christmas Day"],["12-31","New Year's Eve"]
 ];
+// วันหยุดราชการตามประกาศ พ.ศ. 2570 (ค.ศ. 2027)
+const OFFICIAL_2570 = [
+  ["2027-01-01","วันขึ้นปีใหม่"],["2027-02-22","วันมาฆบูชา (ชดเชย)"],["2027-04-06","วันจักรี"],
+  ["2027-04-13","วันสงกรานต์"],["2027-04-14","วันสงกรานต์"],["2027-04-15","วันสงกรานต์"],
+  ["2027-05-03","วันแรงงานแห่งชาติ (ชดเชย)"],["2027-05-04","วันอัครมหาเสนาบดี"],["2027-05-20","วันวิสาขบูชา"],
+  ["2027-06-03","วันเฉลิมพระชนมพรรษาพระราชินี"],["2027-07-19","วันอาสาฬหบูชา (ชดเชย)"],
+  ["2027-07-28","วันเฉลิมพระชนมพรรษา ร.10"],["2027-08-12","วันแม่แห่งชาติ"],
+  ["2027-10-13","วันนวมินทรมหาราช"],["2027-10-25","วันปิยมหาราช (ชดเชย)"],
+  ["2027-12-06","วันพ่อแห่งชาติ (ชดเชย)"],["2027-12-10","วันรัฐธรรมนูญ"],["2027-12-31","วันสิ้นปี"]
+];
+function importOfficial2570(){
+  let added=0;
+  OFFICIAL_2570.forEach(([key,name])=>{
+    if(!db.holidays.some(h=>h.date===key)){ db.holidays.push({date:key,name}); added++; }
+  });
+  save(); renderCal();
+  toast(added ? `เพิ่มวันหยุดตามประกาศ พ.ศ. 2570 ${added} วันแล้ว` : "มีวันหยุดตามประกาศ พ.ศ. 2570 ครบแล้ว");
+}
 function isHoliday(key){ return db.holidays.some(h=>h.date===key); }
 function holidayKind(key){ const h=db.holidays.find(x=>x.date===key); return h? (h.kind||"th") : null; }
 function dayKind(key){
@@ -554,15 +572,17 @@ function renderHolidays(){
   document.getElementById("holCard").innerHTML = `
     <div class="monthbar" style="padding:0 0 6px">
       <h2 style="margin:0">🎌 วันหยุดปี ${y+543}</h2>
-      <div style="display:flex;gap:6px">
+            <div style="display:flex;gap:6px">
         <button class="act" id="holImport">+ ราชการไทย</button>
         <button class="act" id="holIntl" style="color:#7c3aed">+ สากล</button>
+        <button class="act" id="holOff" style="color:#dc2626">+ ประกาศ 2570</button>
       </div>
     </div>
     ${list.length ? list.map(h=>{const d=parse(h.date);return `<div class="item"><div class="stripe" style="background:${h.kind==="intl"?"#7c3aed":"#dc2626"}"></div><div class="body"><div class="t">${esc(h.name)}</div><div class="s">${d.getDate()} ${TH_SHORT[d.getMonth()]} ${d.getFullYear()+543}</div></div><div class="acts"><button class="act red" data-hdel="${h.date}">ลบ</button></div></div>`}).join("") : '<div class="empty">ยังไม่มีวันหยุดปีนี้</div>'}
     <p class="muted" style="margin:10px 0 0">วันหยุดจันทรคติ เช่น มาฆบูชา วิสาขบูชา และวันชดเชย ให้กดที่วันในปฏิทินแล้วตั้งเป็นวันหยุดเอง</p>`;
   document.getElementById("holImport").onclick=importThaiHolidays;
   document.getElementById("holIntl").onclick=importIntlHolidays;
+  document.getElementById("holOff").onclick=importOfficial2570;
   document.querySelectorAll("[data-hdel]").forEach(b=>b.onclick=()=>{
     db.holidays = db.holidays.filter(h=>h.date!==b.dataset.hdel); save(); renderCal(); toast("ลบวันหยุดแล้ว");
   });
