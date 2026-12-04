@@ -75,6 +75,16 @@ main{padding:4px 14px 20px}
 .day .range{position:absolute;inset:0;opacity:.14;border-radius:14px}
 .day .trip{position:absolute;top:3px;right:4px;font-size:9px}
 .day .spent{margin-top:auto;font-size:9px;color:var(--muted);font-weight:600}
+/* วันเสาร์-อาทิตย์ และวันหยุด (แก้สีตรงนี้ได้) */
+.day.sat{background:rgba(59,130,246,.08)}
+.day.sat .num{color:#2563eb}
+.day.sun{background:rgba(249,115,22,.08)}
+.day.sun .num{color:#ea580c}
+.day.hol{background:rgba(239,68,68,.18)}
+.day.hol .num{color:#dc2626;font-weight:800}
+.day.today .num{color:#fff}
+.day.intl{background:rgba(139,92,246,.18)}
+.day.intl .num{color:#7c3aed;font-weight:800}
 .c-work{background:var(--work)}.c-family{background:var(--family)}.c-trip{background:var(--trip)}.c-health{background:var(--health)}.c-other{background:var(--other)}
 .bg-trip{background:var(--trip)}.bg-work{background:var(--work)}.bg-family{background:var(--family)}.bg-health{background:var(--health)}.bg-other{background:var(--other)}
 
@@ -86,7 +96,6 @@ main{padding:4px 14px 20px}
 .item .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .s{font-size:12px;color:var(--muted);margin-top:3px}
 .item .acts{display:flex;gap:6px}
-.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--muted);font-weight:600}
 .act{font-size:12px;font-weight:700;padding:7px 10px;border-radius:10px;background:var(--bg)}
 .act.red{color:var(--danger)}
 .empty{text-align:center;color:var(--muted);font-size:14px;padding:18px 0;animation:rise .6s .1s both}
@@ -102,22 +111,16 @@ main{padding:4px 14px 20px}
 .fill.warn{background:linear-gradient(90deg,#fbbf24,var(--warn))}
 .fill.over{background:linear-gradient(90deg,#f472b6,var(--danger))}
 .alert{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(245,158,11,.14);color:#b45309;font-size:13px;font-weight:600;animation:rise .4s both}
-.alert.red{background:rgba(239,68,117,.12);color:var(--danger)}
 .hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 14px 34px rgba(91,108,255,.35);margin:12px 0;animation:rise .5s both}
 .hero .muted{color:rgba(255,255,255,.75)}
 .hero .big{color:#fff}
 .hero .bar{height:8px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin-top:14px}
 .hero .bar div{height:100%;background:#fff;width:0;border-radius:8px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .hero.neg{background:linear-gradient(135deg,#f472b6,var(--danger))}
-
-/* savings */
-.tube{width:96px;height:230px;flex:0 0 auto;border-radius:48px;border:3px solid var(--line);background:var(--bg);position:relative;overflow:hidden;box-shadow:inset 0 2px 10px rgba(0,0,0,.06)}
-.liquid{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7dd3fc,var(--accent) 60%,var(--accent2));transition:height 1.3s cubic-bezier(.2,.8,.2,1)}
-.liquid::before{content:"";position:absolute;top:-12px;left:-50%;width:200%;height:24px;background:radial-gradient(ellipse at center,rgba(255,255,255,.55),transparent 65%);animation:wave 2.6s linear infinite}
-@keyframes wave{to{transform:translateX(50%)}}
-.tube .pct{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:20px;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.25)}
-.s-val{font-size:20px;font-weight:800;margin-top:2px}
-.log .item .t{font-size:14px}
+  .jrow{display:grid;grid-template-columns:1fr 72px auto;gap:8px;align-items:center;margin-bottom:8px}
+.jrow input{padding:11px 12px}
+.pkrow{display:flex;gap:8px;align-items:center}
+.pkrow .pk{flex:1}
 
 /* profile picker */
 .picker{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,12,25,.3);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
@@ -148,7 +151,6 @@ main{padding:4px 14px 20px}
 .sheet .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .sheet .head h2{margin:0;font-size:19px;font-weight:800}
 .x{width:34px;height:34px;border-radius:50%;background:var(--card);font-size:16px;box-shadow:var(--shadow)}
-.box{background:var(--card);border-radius:var(--radius);padding:14px;margin-top:12px;box-shadow:var(--shadow)}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
 .btn{width:100%;padding:15px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;margin-top:14px;box-shadow:0 10px 22px rgba(91,108,255,.35)}
 .btn.ghost{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
@@ -200,6 +202,7 @@ main{padding:4px 14px 20px}
     </div>
     <div class="card" id="weekCard"></div>
     <div class="card" id="monthCard"></div>
+    <div class="card" id="holCard"></div>
   </section>
 
   <!-- การเงิน -->
@@ -288,7 +291,6 @@ main{padding:4px 14px 20px}
   <div class="grab"></div>
   <div class="head"><h2>ปรับงบกระปุก</h2><button class="x" data-close>✕</button></div>
   <div id="jarEditor"></div>
-  <p class="muted" style="margin-top:10px">รวมทุกกระปุกควรเป็น 100%</p>
   <button class="btn" id="saveJars">บันทึกงบ</button>
 </div>
 
@@ -307,7 +309,6 @@ main{padding:4px 14px 20px}
 </div>
 
 <div class="toast" id="toast"></div>
-
 <script>
 let KEY = "mylife.v2";
 const CATS = {
@@ -323,16 +324,16 @@ const DOW = ["อา","จ","อ","พ","พฤ","ศ","ส"];
 const TH_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const TH_SHORT = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 
-let db = {events:[],expenses:[],salary:{},jars:{},startMonth:""};
+let db = {events:[],expenses:[],salary:{},jars:{},startMonth:"",holidays:[]};
 let view = new Date(); view.setDate(1);
 let selected = null;
 let editing = null;
 let evCat = "trip", evPeriod = "allday";
 
-/* ---------- storage & utils ---------- */
+/* ---------- ข้อมูลและยูทิลิตี้ ---------- */
 function load(){
-  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d) return d; }catch(e){}
-  return {events:[], expenses:[], salary:{}, jars:JSON.parse(JSON.stringify(DEFAULT_JARS)), startMonth:monthKey(new Date())};
+  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d){ d.holidays = d.holidays||[]; return d; } }catch(e){}
+  return {events:[], expenses:[], salary:{}, jars:JSON.parse(JSON.stringify(DEFAULT_JARS)), startMonth:monthKey(new Date()), holidays:[]};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} }
 function uid(){ return Math.random().toString(36).slice(2,10); }
@@ -377,8 +378,12 @@ function countUp(el, target){
 function countAll(){
   document.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count));
 }
+function animateFills(){
+  document.querySelectorAll(".fill[data-w]").forEach(f=>f.style.width=f.dataset.w+"%");
+  document.querySelectorAll(".hero .bar div[data-w]").forEach(f=>f.style.width=f.dataset.w+"%");
+}
 
-/* ---------- sheets ---------- */
+/* ---------- หน้าต่างเลื่อนขึ้น ---------- */
 function openSheet(id){
   document.getElementById("ov").classList.add("on");
   document.getElementById(id).classList.add("on");
@@ -392,7 +397,7 @@ function closeSheets(){
 document.getElementById("ov").onclick=closeSheets;
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheets);
 
-/* ---------- tabs & fab ---------- */
+/* ---------- แท็บและปุ่มเพิ่ม ---------- */
 function setTab(t){
   document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   document.getElementById("pg-cal").classList.toggle("on",t==="cal");
@@ -409,7 +414,7 @@ function setTab(t){
 document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 document.getElementById("fab").onclick=()=>openEventSheet(selected||today());
 
-/* ---------- calendar ---------- */
+/* ---------- ปฏิทิน ---------- */
 function eventsOn(key){
   const po = e => pOf(e).o;
   return db.events.filter(e=>key>=e.start && key<=e.end).sort((a,b)=>po(a)-po(b) || a.start.localeCompare(b.start));
@@ -429,7 +434,7 @@ function renderCal(){
     const spend = db.expenses.filter(e=>e.date===key).reduce((s,e)=>s+e.amount,0);
     const trip = evs.find(e=>e.end>e.start);
     const bars = evs.slice(0,3).map(e=>`<div class="pbar ${CATS[e.cat].c}"></div>`).join("");
-    html+=`<button class="day ${key===t?"today":""} ${key===selected?"sel":""}" data-d="${key}" style="animation:rise .4s ${(d%7)*0.02}s both">
+    html+=`<button class="day ${dayKind(key)} ${key===t?"today":""} ${key===selected?"sel":""}" data-d="${key}" style="animation:rise .4s ${(d%7)*0.02}s both">
       ${trip?`<span class="range ${CATS[trip.cat].b}"></span>`:""}
       <span class="num">${d}</span>
       ${trip?'<span class="trip">✈️</span>':""}
@@ -442,6 +447,7 @@ function renderCal(){
   grid.querySelectorAll(".day[data-d]").forEach(b=>b.onclick=()=>{ openDay(b.dataset.d); });
   renderWeek();
   renderMonthSummary();
+  renderHolidays();
 }
 function changeMonth(delta){
   const g=document.getElementById("grid");
@@ -467,7 +473,17 @@ function renderWeek(){
   const list=db.events.filter(e=>e.end>=from && e.start<=to).sort((a,b)=>a.start.localeCompare(b.start)||pOf(a).o-pOf(b).o);
   const spent=db.expenses.filter(e=>e.date>=from && e.date<=to).reduce((s,e)=>s+e.amount,0);
   const a=parse(from), b=parse(to);
-  document.getElementById("weekCard").innerHTML = `
+  // เตือนในแอป: นัดวันนี้/พรุ่งนี้ และกระปุกที่ใช้ไปถึง 80%
+  const tmr = fmt(new Date(Date.now()+86400000));
+  const soon = db.events.filter(e=>e.end>=today() && e.start<=tmr).sort((a,b)=>a.start.localeCompare(b.start));
+  const mk = monthKey(new Date());
+  const jarWarn = Object.keys(db.jars).filter(n=>{ const a=jarRemaining(n,mk), s=spentIn(n,mk); return a>0 && s>=a*0.8; });
+  const reminders = [
+    ...soon.map(e=>`🔔 ${e.start===today()?"วันนี้":"พรุ่งนี้"}: ${esc(e.title)}`),
+    ...jarWarn.map(n=>`⚠️ ${esc(n)} ใช้ไปแล้วเกิน 80% ของงบ`)
+  ];
+  const remind = reminders.map(t=>`<div class="alert" style="margin:0 0 8px;background:rgba(91,108,255,.12);color:var(--accent)">${t}</div>`).join("");
+  document.getElementById("weekCard").innerHTML = remind + `
     <h2>สัปดาห์นี้ · ${a.getDate()}–${b.getDate()} ${TH_SHORT[b.getMonth()]}</h2>
     ${list.length? list.map((e,i)=>`<div class="item" style="animation-delay:${i*0.05}s"><div class="stripe ${CATS[e.cat].c}"></div><div class="body"><div class="t">${esc(e.title)}</div><div class="s">${pOf(e).n} · ${fmtRange(e)}</div></div></div>`).join("") : '<div class="empty">ไม่มีนัดในสัปดาห์นี้ 🎉</div>'}
     <div class="muted" style="margin-top:10px">รายจ่ายสัปดาห์นี้ <b style="color:var(--text)">${money(spent)}</b></div>`;
@@ -487,12 +503,72 @@ function renderMonthSummary(){
     ${trips.length? trips.map(e=>`<div class="item"><div class="stripe c-trip"></div><div class="body"><div class="t">✈️ ${esc(e.title)}</div><div class="s">${fmtRange(e)}${e.note?" · "+esc(e.note):""}</div></div></div>`).join("") : '<div class="empty">ยังไม่มีทริปเดือนนี้</div>'}`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>animateFills()));
 }
-function animateFills(){
-  document.querySelectorAll(".fill[data-w]").forEach(f=>f.style.width=f.dataset.w+"%");
-  document.querySelectorAll(".hero .bar div[data-w]").forEach(f=>f.style.width=f.dataset.w+"%");
+
+/* ---------- ส่วนต่อไป: 3B (วันในปฏิทิน, วันหยุด, รายการ, ฟอร์มนัดและรายจ่าย) ---------- */
+  /* ---------- วันในปฏิทิน: วันหยุดและสีวัน ---------- */
+// วันหยุดราชการไทยที่กำหนดวันที่แน่นอนทุกปี (วันจันทรคติและวันชดเชยให้เพิ่มเองตามประกาศ)
+const THAI_HOLIDAYS = [
+  ["01-01","วันขึ้นปีใหม่"],["04-06","วันจักรี"],["04-13","วันสงกรานต์"],["04-14","วันสงกรานต์"],["04-15","วันสงกรานต์"],
+  ["05-01","วันแรงงาน"],["05-05","วันฉัตรมงคล"],["06-03","วันเฉลิมพระชนมพรรษาพระราชินี"],["07-28","วันเฉลิมพระชนมพรรษา"],
+  ["08-12","วันแม่แห่งชาติ"],["10-13","วันนวมินทรมหาราช"],["10-23","วันปิยมหาราช"],["12-05","วันพ่อแห่งชาติ"],
+  ["12-10","วันรัฐธรรมนูญ"],["12-31","วันสิ้นปี"]
+];
+// วันหยุดมาตรฐานสากล (แสดงเป็นสีม่วง)
+const INTL_HOLIDAYS = [
+  ["01-01","New Year's Day"],["03-08","International Women's Day"],["04-22","Earth Day"],
+  ["05-01","International Labour Day"],["10-31","Halloween"],["12-24","Christmas Eve"],
+  ["12-25","Christmas Day"],["12-31","New Year's Eve"]
+];
+function isHoliday(key){ return db.holidays.some(h=>h.date===key); }
+function holidayKind(key){ const h=db.holidays.find(x=>x.date===key); return h? (h.kind||"th") : null; }
+function dayKind(key){
+  const k = holidayKind(key);
+  if(k==="intl") return "intl";
+  if(k) return "hol";
+  const dw = parse(key).getDay();
+  return dw===6 ? "sat" : dw===0 ? "sun" : "";
+}
+function importThaiHolidays(){
+  const y = view.getFullYear();
+  let added=0;
+  THAI_HOLIDAYS.forEach(([md,name])=>{
+    const key = y+"-"+md;
+    if(!isHoliday(key)){ db.holidays.push({date:key,name}); added++; }
+  });
+  save(); renderCal();
+  toast(added ? `เพิ่มวันหยุดราชการ ${added} วันแล้ว` : "มีวันหยุดราชการของปีนี้ครบแล้ว");
+}
+function importIntlHolidays(){
+  const y = view.getFullYear();
+  let added=0;
+  INTL_HOLIDAYS.forEach(([md,name])=>{
+    const key = y+"-"+md;
+    if(!isHoliday(key)){ db.holidays.push({date:key,name,kind:"intl"}); added++; }
+  });
+  save(); renderCal();
+  toast(added ? `เพิ่มวันหยุดสากล ${added} วันแล้ว` : "มีวันหยุดสากลของปีนี้ครบแล้ว");
+}
+function renderHolidays(){
+  const y = view.getFullYear();
+  const list = db.holidays.filter(h=>h.date.startsWith(String(y))).sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById("holCard").innerHTML = `
+    <div class="monthbar" style="padding:0 0 6px">
+      <h2 style="margin:0">🎌 วันหยุดปี ${y+543}</h2>
+      <div style="display:flex;gap:6px">
+        <button class="act" id="holImport">+ ราชการไทย</button>
+        <button class="act" id="holIntl" style="color:#7c3aed">+ สากล</button>
+      </div>
+    </div>
+    ${list.length ? list.map(h=>{const d=parse(h.date);return `<div class="item"><div class="stripe" style="background:${h.kind==="intl"?"#7c3aed":"#dc2626"}"></div><div class="body"><div class="t">${esc(h.name)}</div><div class="s">${d.getDate()} ${TH_SHORT[d.getMonth()]} ${d.getFullYear()+543}</div></div><div class="acts"><button class="act red" data-hdel="${h.date}">ลบ</button></div></div>`}).join("") : '<div class="empty">ยังไม่มีวันหยุดปีนี้</div>'}
+    <p class="muted" style="margin:10px 0 0">วันหยุดจันทรคติ เช่น มาฆบูชา วิสาขบูชา และวันชดเชย ให้กดที่วันในปฏิทินแล้วตั้งเป็นวันหยุดเอง</p>`;
+  document.getElementById("holImport").onclick=importThaiHolidays;
+  document.getElementById("holIntl").onclick=importIntlHolidays;
+  document.querySelectorAll("[data-hdel]").forEach(b=>b.onclick=()=>{
+    db.holidays = db.holidays.filter(h=>h.date!==b.dataset.hdel); save(); renderCal(); toast("ลบวันหยุดแล้ว");
+  });
 }
 
-/* ---------- day sheet ---------- */
+/* ---------- หน้าต่างวันที่แตะ ---------- */
 function openDay(key){
   selected=key;
   renderCal();
@@ -518,17 +594,24 @@ function renderDay(){
       <button class="btn ghost" style="margin:0" id="dayAddEv">+ นัด</button>
       <button class="btn" style="margin:0" id="dayAddExp">+ รายจ่าย</button>
     </div>
+    <button class="btn ghost" id="dayHol" style="margin:8px 0 0;color:#dc2626">${isHoliday(selected)?"ยกเลิกวันหยุด":"🎌 ตั้งเป็นวันหยุด"}</button>
     ${evHtml||'<div class="empty">ไม่มีนัดวันนี้</div>'}
     ${expHtml}`;
   document.getElementById("dayAddEv").onclick=()=>openEventSheet(selected);
   document.getElementById("dayAddExp").onclick=()=>openExpSheet(selected);
+  document.getElementById("dayHol").onclick=()=>{
+    const i=db.holidays.findIndex(h=>h.date===selected);
+    if(i>=0){ db.holidays.splice(i,1); toast("ยกเลิกวันหยุดแล้ว"); }
+    else { const n=prompt("ชื่อวันหยุด","วันหยุด")||"วันหยุด"; db.holidays.push({date:selected,name:n.trim()||"วันหยุด"}); toast("ตั้งเป็นวันหยุดแล้ว 🎌"); }
+    save(); renderDay(); renderCal();
+  };
   document.querySelectorAll("[data-delev]").forEach(b=>b.onclick=()=>{ db.events=db.events.filter(x=>x.id!==b.dataset.delev); save(); renderDay(); renderCal(); toast("ลบนัดแล้ว"); });
   document.querySelectorAll("[data-delexp]").forEach(b=>b.onclick=()=>{ db.expenses=db.expenses.filter(x=>x.id!==b.dataset.delexp); save(); renderDay(); renderCal(); toast("ลบรายจ่ายแล้ว"); });
   document.querySelectorAll("[data-editev]").forEach(b=>b.onclick=()=>{ const e=db.events.find(x=>x.id===b.dataset.editev); closeSheets(); setTimeout(()=>openEventSheet(e.start,e),300); });
   document.querySelectorAll("[data-editexp]").forEach(b=>b.onclick=()=>{ const e=db.expenses.find(x=>x.id===b.dataset.editexp); closeSheets(); setTimeout(()=>openExpSheet(e.date,e),300); });
 }
 
-/* ---------- event sheet ---------- */
+/* ---------- ฟอร์มนัด ---------- */
 function renderCatButtons(){
   document.getElementById("evCats").innerHTML = Object.keys(CATS).map(k=>`<button data-c="${k}" class="${k===evCat?"on":""}" style="color:${CATS[k].col}"><i class="${CATS[k].c}"></i>${CATS[k].n}</button>`).join("");
   document.querySelectorAll("#evCats button").forEach(b=>b.onclick=()=>{ evCat=b.dataset.c; renderCatButtons(); });
@@ -564,7 +647,7 @@ document.getElementById("saveEv").onclick=()=>{
   haptic(); toast("บันทึกนัดแล้ว ✨");
 };
 
-/* ---------- expense sheet ---------- */
+/* ---------- ฟอร์มรายจ่าย ---------- */
 function openExpSheet(dateKey, e){
   editing = e ? {type:"exp",id:e.id} : null;
   document.getElementById("expHead").textContent = e ? "แก้ไขรายจ่าย" : "บันทึกรายจ่าย";
@@ -593,7 +676,8 @@ document.getElementById("saveExp").onclick=()=>{
   if(selected) setTimeout(()=>openDay(selected),350);
 };
 
-/* ---------- budget ---------- */
+/* ---------- ส่วนต่อไป: 3C (งบ เงินเก็บ โปรไฟล์ และการเริ่มทำงาน) ---------- */
+  /* ---------- งบประมาณ ---------- */
 function budgetFor(name,key){
   const s=db.salary[key]; if(s===undefined) return 0;
   return s*(db.jars[name].pct/100);
@@ -658,18 +742,57 @@ document.getElementById("saveSalary").onclick=()=>{
   if(!v||v<0){ toast("กรอกเงินเดือนก่อนนะ"); return; }
   db.salary[monthKey(new Date())]=v; save(); renderFin(); confetti(); toast("บันทึกเงินเดือนแล้ว ✨");
 };
+
+/* ---------- ปรับงบ / เพิ่ม-เปลี่ยนชื่อ-ลบกระปุก ---------- */
+let jarDraft = [];
+function renderJarEditor(){
+  document.getElementById("jarEditor").innerHTML = jarDraft.map((j,i)=>`
+    <div class="jrow">
+      <input data-i="${i}" data-f="name" value="${esc(j.name)}" placeholder="ชื่อกระปุก">
+      <input data-i="${i}" data-f="pct" type="number" inputmode="numeric" value="${j.pct}">
+      <button class="act red" data-del="${i}">ลบ</button>
+    </div>`).join("") + `<button class="btn ghost" id="jAdd">+ เพิ่มกระปุก</button><p class="muted" id="jarSum" style="margin-top:10px"></p>`;
+  document.querySelectorAll("#jarEditor input").forEach(inp=>inp.oninput=()=>{
+    const j=jarDraft[+inp.dataset.i];
+    j[inp.dataset.f] = inp.dataset.f==="pct" ? (parseFloat(inp.value)||0) : inp.value;
+    updateJarSum();
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ jarDraft.splice(+b.dataset.del,1); renderJarEditor(); });
+  document.getElementById("jAdd").onclick=()=>{ jarDraft.push({orig:null,name:"",pct:0}); renderJarEditor(); };
+  updateJarSum();
+}
+function updateJarSum(){
+  const sum = jarDraft.reduce((s,j)=>s+(+j.pct||0),0);
+  const el=document.getElementById("jarSum");
+  el.textContent = "รวมทั้งหมด "+sum+"% "+(sum===100?"✓":"(ควรรวมเป็น 100%)");
+  el.style.color = sum===100 ? "var(--ok)" : "var(--warn)";
+}
 document.getElementById("editJars").onclick=()=>{
-  document.getElementById("jarEditor").innerHTML = Object.keys(db.jars).map(n=>`
-    <label>${n} (% ของเงินเดือน)</label>
-    <input type="number" inputmode="numeric" data-jar="${esc(n)}" value="${db.jars[n].pct}">`).join("");
+  jarDraft = Object.keys(db.jars).map(n=>({orig:n,name:n,pct:db.jars[n].pct}));
+  renderJarEditor();
   openSheet("sJars");
 };
 document.getElementById("saveJars").onclick=()=>{
-  document.querySelectorAll("[data-jar]").forEach(i=>{ db.jars[i.dataset.jar].pct=parseFloat(i.value)||0; });
-  save(); closeSheets(); renderFin(); toast("บันทึกงบแล้ว");
+  const list = jarDraft.map(j=>({...j,name:(j.name||"").trim()}));
+  if(!list.length){ toast("ต้องมีกระปุกอย่างน้อย 1 อัน"); return; }
+  if(list.some(j=>!j.name)){ toast("ตั้งชื่อกระปุกทุกอันก่อนนะ"); return; }
+  if(new Set(list.map(j=>j.name)).size!==list.length){ toast("ชื่อกระปุกต้องไม่ซ้ำกัน"); return; }
+  const newJars={}; list.forEach(j=>{ newJars[j.name]={pct:j.pct}; });
+  const rename={}; list.forEach(j=>{ if(j.orig) rename[j.orig]=j.name; });
+  const fallback=list[0].name;
+  let moved=0;
+  // รายจ่ายของกระปุกที่ถูกลบ จะย้ายไปกระปุกแรกในรายการ
+  db.expenses.forEach(e=>{
+    if(rename[e.jar]) e.jar=rename[e.jar];
+    else if(!(e.jar in newJars)){ e.jar=fallback; moved++; }
+  });
+  db.jars=newJars; save(); closeSheets(); renderFin(); renderCal();
+  const sum=list.reduce((s,j)=>s+j.pct,0);
+  toast(moved ? `บันทึกแล้ว · ย้ายรายจ่าย ${moved} รายการไป ${fallback}`
+              : sum===100 ? "บันทึกกระปุกแล้ว" : `บันทึกแล้ว (รวม ${sum}% ยังไม่ครบ 100)`);
 };
 
-/* ---------- savings ---------- */
+/* ---------- เงินเก็บ ---------- */
 function savTotal(){ return db.savings.log.reduce((s,x)=>s+x.amount,0); }
 function renderSavings(){
   if(!db.savings){ db.savings={goal:0,log:[]}; save(); }
@@ -743,7 +866,7 @@ function moveSav(sign){
   else toast(sign>0 ? "ฝากเงินแล้ว 🐷" : "ถอนเงินแล้ว");
 }
 
-/* ---------- profiles (แยกข้อมูลแต่ละคน) ---------- */
+/* ---------- โปรไฟล์ผู้ใช้ (แยกข้อมูลแต่ละคน) ---------- */
 function getProfiles(){ try{ return JSON.parse(localStorage.getItem("mylife.profiles"))||[]; }catch(e){ return []; } }
 function setProfiles(p){ localStorage.setItem("mylife.profiles", JSON.stringify(p)); }
 function profileKey(id){ return id==="main" ? "mylife.v2" : "mylife.v2."+id; }
@@ -762,8 +885,24 @@ function enterProfile(id){
 }
 function openPicker(){
   const ps = getProfiles();
-  document.getElementById("pkList").innerHTML = ps.map((p,i)=>`<button class="pk" data-id="${p.id}"><span class="av">${AVATARS[i%AVATARS.length]}</span><span>${esc(p.name)}</span></button>`).join("");
+  document.getElementById("pkList").innerHTML = ps.map((p,i)=>`
+    <div class="pkrow">
+      <button class="pk" data-id="${p.id}"><span class="av">${AVATARS[i%AVATARS.length]}</span><span>${esc(p.name)}</span></button>
+      <button class="act red" data-pdel="${p.id}">ลบ</button>
+    </div>`).join("");
   document.querySelectorAll(".pk").forEach(b=>b.onclick=()=>enterProfile(b.dataset.id));
+  document.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{
+    const list=getProfiles();
+    if(list.length<=1){ toast("ต้องมีผู้ใช้อย่างน้อย 1 คน"); return; }
+    const p=list.find(x=>x.id===b.dataset.pdel);
+    if(!p) return;
+    if(!confirm(`ลบโปรไฟล์ "${p.name}" และข้อมูลทั้งหมดของคนนี้?\nการลบนี้กู้คืนไม่ได้`)) return;
+    localStorage.removeItem(profileKey(p.id));
+    setProfiles(list.filter(x=>x.id!==p.id));
+    if(localStorage.getItem("mylife.current")===p.id) localStorage.removeItem("mylife.current");
+    toast("ลบโปรไฟล์แล้ว");
+    openPicker();
+  });
   document.getElementById("picker").classList.add("on");
 }
 document.getElementById("userBtn").onclick=openPicker;
@@ -774,6 +913,8 @@ document.getElementById("pkAdd").onclick=()=>{
   document.getElementById("pkName").value="";
   enterProfile(id); toast("ยินดีต้อนรับ "+n+" 👋"); confetti();
 };
+
+/* ---------- เริ่มต้นแอป ---------- */
 function initProfiles(){
   let ps = getProfiles();
   // ผู้ใช้เดิมที่มีข้อมูลอยู่แล้ว ให้เป็นโปรไฟล์ "ของฉัน" โดยไม่สูญหาย
