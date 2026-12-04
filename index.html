@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="My-Life">
+<meta name="apple-mobile-web-app-title" content="ชีวิตของฉัน">
 <meta name="theme-color" content="#f4f5fb">
 <title>ชีวิตของฉัน</title>
 <style>
 :root{
-  --bg:#f4f5fb; --card:#ffffff; --text:#171a2b; --muted:#7b8198; --line:#e7e9f3;
+  --bg:#f4f5fb; --card:rgba(255,255,255,.52); --text:#171a2b; --muted:#5f6680; --line:rgba(120,130,170,.22);
   --accent:#5b6cff; --accent2:#8b5cf6; --danger:#ef4475; --warn:#f59e0b; --ok:#16a34a;
   --work:#f59e0b; --family:#22c55e; --trip:#3b82f6; --health:#ec4899; --other:#8b5cf6;
   --radius:18px; --shadow:0 8px 24px rgba(23,26,43,.08);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0e1020; --card:#171a2d; --text:#f1f2fa; --muted:#9097b0; --line:#262a40; --shadow:0 8px 24px rgba(0,0,0,.4); }
+  :root{ --bg:#0e1020; --card:rgba(24,27,50,.5); --text:#f1f2fa; --muted:#a4aac0; --line:rgba(160,170,220,.18); --shadow:0 8px 24px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,"Sukhumvit Set","Noto Sans Thai",sans-serif;-webkit-font-smoothing:antialiased}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));position:relative;overflow-x:hidden}
-body{background:linear-gradient(color-mix(in srgb,var(--bg) 50%,transparent),color-mix(in srgb,var(--bg) 68%,transparent)),url("bg.jpg") center/cover no-repeat var(--bg)}
+body{background:linear-gradient(color-mix(in srgb,var(--bg) 12%,transparent),color-mix(in srgb,var(--bg) 30%,transparent)),url("bg.jpg") center/cover fixed no-repeat var(--bg)}
 body::before,body::after{content:"";position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
 body::before{background:#7c8cff;top:-120px;left:-120px}
 body::after{background:#c084fc;bottom:-140px;right:-120px;animation-delay:-9s}
@@ -29,13 +29,14 @@ body::after{background:#c084fc;bottom:-140px;right:-120px;animation-delay:-9s}
 .item:active,.day:active,.jar:active{background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:12px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:transform .15s ease,opacity .2s}
 button:active{transform:scale(.96)}
-input,select,textarea{font:inherit;color:var(--text);width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+input,select,textarea{font:inherit;color:var(--text);width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.45);backdrop-filter:blur(8px);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(91,108,255,.15)}
 label{display:block;font-size:13px;color:var(--muted);margin:12px 2px 6px;font-weight:500}
 
 /* header */
-.top{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 12px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between}
-.top h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+.top{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 12px;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px;background:linear-gradient(90deg,#5b6cff,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
 .top .sub{font-size:13px;color:var(--muted);margin-top:2px}
 .pill{background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
 
@@ -45,7 +46,7 @@ main{padding:4px 14px 20px}
 .page.on{display:block;animation:pageIn .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-.card{background:var(--card);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.card{background:var(--card);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.35);transition:transform .3s cubic-bezier(.2,.9,.2,1);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .card h2{font-size:16px;margin:0 0 10px;font-weight:700}
@@ -118,6 +119,15 @@ main{padding:4px 14px 20px}
 .s-val{font-size:20px;font-weight:800;margin-top:2px}
 .log .item .t{font-size:14px}
 
+/* profile picker */
+.picker{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,12,25,.3);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.picker.on{display:flex;animation:pageIn .4s both}
+.pk-box{width:100%;max-width:380px;background:var(--card);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.4);border-radius:26px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:rise .5s both}
+.pk-box h1{margin:0 0 4px;font-size:26px;font-weight:800;background:linear-gradient(90deg,#5b6cff,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pk{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.4);margin-top:10px;font-weight:700;font-size:16px;text-align:left;transition:transform .25s cubic-bezier(.2,.9,.2,1)}
+.pk:hover{transform:translateX(6px)}
+.pk .av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(91,108,255,.25),rgba(192,132,252,.25))}
+
 /* tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100% - 32px));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;padding:6px;z-index:30;border:1px solid var(--line)}
 .tabbar button{flex:1;padding:10px 0;border-radius:18px;font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .3s cubic-bezier(.2,.8,.2,1)}
@@ -132,7 +142,7 @@ main{padding:4px 14px 20px}
 /* sheets */
 .overlay{position:fixed;inset:0;background:rgba(10,12,25,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .overlay.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.9,.2,1);z-index:41;max-width:560px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border-top:1px solid rgba(255,255,255,.4);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.9,.2,1);z-index:41;max-width:560px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
 .sheet.on{transform:translateY(0)}
 .grab{width:42px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
 .sheet .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
@@ -163,7 +173,10 @@ main{padding:4px 14px 20px}
     <h1 id="title">ปฏิทิน</h1>
     <div class="sub" id="subtitle"></div>
   </div>
-  <div class="pill" id="todayPill"></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="pill" id="todayPill"></div>
+    <button class="pill" id="userBtn" aria-label="เปลี่ยนผู้ใช้">👤</button>
+  </div>
 </div>
 
 <main>
@@ -279,10 +292,24 @@ main{padding:4px 14px 20px}
   <button class="btn" id="saveJars">บันทึกงบ</button>
 </div>
 
+<!-- Profile picker -->
+<div class="picker" id="picker">
+  <div class="pk-box">
+    <h1>ใครใช้งาน?</h1>
+    <p class="muted" style="margin:0 0 6px">แต่ละคนมีปฏิทินและเงินของตัวเองแยกกัน</p>
+    <div id="pkList"></div>
+    <label>เพิ่มผู้ใช้ใหม่</label>
+    <div class="row">
+      <input id="pkName" placeholder="ชื่อ เช่น แม่, เพื่อน">
+      <button class="btn" id="pkAdd" style="margin:0;width:auto;padding:0 18px">เพิ่ม</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY = "mylife.v2";
+let KEY = "mylife.v2";
 const CATS = {
   work:{n:"งาน",c:"c-work",b:"bg-work",col:"#f59e0b"},
   family:{n:"ครอบครัว",c:"c-family",b:"bg-family",col:"#22c55e"},
@@ -296,7 +323,7 @@ const DOW = ["อา","จ","อ","พ","พฤ","ศ","ส"];
 const TH_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const TH_SHORT = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 
-let db = load();
+let db = {events:[],expenses:[],salary:{},jars:{},startMonth:""};
 let view = new Date(); view.setDate(1);
 let selected = null;
 let editing = null;
@@ -716,9 +743,47 @@ function moveSav(sign){
   else toast(sign>0 ? "ฝากเงินแล้ว 🐷" : "ถอนเงินแล้ว");
 }
 
-/* ---------- init ---------- */
-setTab("cal");
-renderCal();
+/* ---------- profiles (แยกข้อมูลแต่ละคน) ---------- */
+function getProfiles(){ try{ return JSON.parse(localStorage.getItem("mylife.profiles"))||[]; }catch(e){ return []; } }
+function setProfiles(p){ localStorage.setItem("mylife.profiles", JSON.stringify(p)); }
+function profileKey(id){ return id==="main" ? "mylife.v2" : "mylife.v2."+id; }
+const AVATARS = ["🦊","🐼","🐯","🦄","🐸","🐙","🐵","🦉"];
+
+function enterProfile(id){
+  localStorage.setItem("mylife.current", id);
+  KEY = profileKey(id);
+  db = load();
+  closeSheets();
+  const p = getProfiles().find(x=>x.id===id);
+  document.getElementById("userBtn").textContent = (p? AVATARS[getProfiles().indexOf(p)%AVATARS.length] : "👤")+" "+(p?p.name:"");
+  document.getElementById("picker").classList.remove("on");
+  view = new Date(); view.setDate(1); selected = null;
+  setTab("cal"); renderCal();
+}
+function openPicker(){
+  const ps = getProfiles();
+  document.getElementById("pkList").innerHTML = ps.map((p,i)=>`<button class="pk" data-id="${p.id}"><span class="av">${AVATARS[i%AVATARS.length]}</span><span>${esc(p.name)}</span></button>`).join("");
+  document.querySelectorAll(".pk").forEach(b=>b.onclick=()=>enterProfile(b.dataset.id));
+  document.getElementById("picker").classList.add("on");
+}
+document.getElementById("userBtn").onclick=openPicker;
+document.getElementById("pkAdd").onclick=()=>{
+  const n=document.getElementById("pkName").value.trim();
+  if(!n){ toast("ตั้งชื่อผู้ใช้ก่อนนะ"); return; }
+  const id=uid(); const ps=getProfiles(); ps.push({id,name:n}); setProfiles(ps);
+  document.getElementById("pkName").value="";
+  enterProfile(id); toast("ยินดีต้อนรับ "+n+" 👋"); confetti();
+};
+function initProfiles(){
+  let ps = getProfiles();
+  // ผู้ใช้เดิมที่มีข้อมูลอยู่แล้ว ให้เป็นโปรไฟล์ "ของฉัน" โดยไม่สูญหาย
+  if(!ps.length){ ps=[{id:"main",name:"ของฉัน"}]; setProfiles(ps); }
+  const last = localStorage.getItem("mylife.current");
+  if(last && ps.some(p=>p.id===last)) enterProfile(last);
+  else if(ps.length===1) enterProfile(ps[0].id);
+  else openPicker();
+}
+initProfiles();
 document.getElementById("subtitle").textContent="มองทั้งเดือนในหน้าเดียว";
 </script>
 </body>
